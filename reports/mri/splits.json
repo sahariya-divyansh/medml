@@ -1,0 +1,20 @@
+{
+  "test":{
+    "scans":97,
+    "slices":12819,
+    "tumour_slices":6526,
+    "with_enhancing":95
+  },
+  "train":{
+    "scans":338,
+    "slices":44830,
+    "tumour_slices":23468,
+    "with_enhancing":329
+  },
+  "val":{
+    "scans":49,
+    "slices":6447,
+    "tumour_slices":3352,
+    "with_enhancing":48
+  }
+}

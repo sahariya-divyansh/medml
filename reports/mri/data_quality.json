@@ -1,0 +1,12 @@
+{
+  "scans_listed": 484,
+  "appledouble_junk_files_ignored": 35,
+  "scans_with_problems": 0,
+  "problems": [],
+  "scans_usable": 484,
+  "scans_without_tumour": 0,
+  "scans_without_enhancing_tumour": 12,
+  "scans_with_label_outside_brain": 14,
+  "wt_ml_median": 94.2215,
+  "brain_ml_median": 1437.949
+}

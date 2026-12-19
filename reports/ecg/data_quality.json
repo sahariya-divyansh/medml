@@ -1,0 +1,30 @@
+{
+  "records_in_metadata": 21799,
+  "patients": 18869,
+  "ages_anonymised_300_to_90": 293,
+  "records_without_superdiagnostic_label": 411,
+  "records_without_subdiagnostic_label": 411,
+  "records_without_diagnostic_label": 411,
+  "records_without_form_label": 12821,
+  "records_without_rhythm_label": 769,
+  "unknown_scp_codes": [],
+  "missing_waveform_files": 0,
+  "records_with_nonfinite_values": 0,
+  "records_with_flat_lead": 1,
+  "records_over_amplitude_limit": 1,
+  "records_failing_qc": 2,
+  "records_failing_qc_by_split": {
+    "train": 2
+  },
+  "metadata_noise_flags": {
+    "baseline_drift": 1598,
+    "static_noise": 3260,
+    "burst_noise": 613,
+    "electrodes_problems": 30
+  },
+  "records_by_split": {
+    "test": 2198,
+    "train": 17418,
+    "val": 2183
+  }
+}

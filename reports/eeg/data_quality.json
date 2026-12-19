@@ -1,0 +1,19 @@
+{
+  "nights_found": 153,
+  "subjects": 78,
+  "nights_with_problems": [],
+  "nights_usable": 153,
+  "hours_recorded_total": 3470.2,
+  "epochs_scored_raw": 440640,
+  "epochs_past_signal_end_dropped": 24216,
+  "epochs_wake_trimmed": 219492,
+  "epochs_unscored_or_movement_masked": 298,
+  "epochs_kept": 195469,
+  "stage_counts_kept": {
+    "W": 65941,
+    "N1": 21522,
+    "N2": 69132,
+    "N3": 13039,
+    "REM": 25835
+  }
+}
