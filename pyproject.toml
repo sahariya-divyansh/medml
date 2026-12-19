@@ -1,0 +1,100 @@
+[project]
+name = "medml"
+version = "0.1.0"
+description = "Three reproducible medical machine learning pipelines on real clinical data: ECG diagnosis (PTB-XL), EEG sleep staging (Sleep-EDF) and brain tumour segmentation (MSD / BraTS)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Divyansh Sahariya" }]
+keywords = ["ecg", "eeg", "mri", "medical-imaging", "deep-learning", "pytorch", "ptb-xl", "sleep-edf", "brats"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "scikit-learn>=1.6",
+    "torch>=2.5",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6.0",
+    "typer>=0.15",
+    "rich>=13.9",
+    "httpx>=0.28",
+    "matplotlib>=3.10",
+    "wfdb>=6.3",
+    "mne>=1.9",
+    "nibabel>=5.3",
+    "pyarrow>=18",
+    "python-calamine>=0.3",
+]
+
+[project.scripts]
+medml = "medml.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+    "mypy>=1.15",
+    "pre-commit>=4.0",
+    "types-pyyaml>=6.0",
+    "pandas-stubs>=2.2",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "."]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "PTH", "PL", "C4", "PIE", "RET", "TID", "NPY"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLR0912", "PLR0915", "PLC0415", "N812", "N806"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["medml"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/medml"]
+plugins = ["pydantic.mypy"]
+disallow_untyped_calls = false
+# numpy, torch and pandas return Any from many calls; flagging each return adds noise, not safety.
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["wfdb.*", "mne.*", "scipy.*", "sklearn.*", "matplotlib.*", "cycler.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# nibabel's partial annotations type nib.load() as the abstract FileBasedImage.
+module = ["nibabel.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: trains a model for a few steps (still CPU-only and under a minute)"]
+filterwarnings = ["ignore::DeprecationWarning:mne.*"]
+
+[tool.coverage.run]
+source = ["src/medml"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

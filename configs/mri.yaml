@@ -1,0 +1,26 @@
+# MSD Task01_BrainTumour (BraTS 2016/17), 2D U-Net on 128 px axial slices, 4 modalities in,
+# 3 nested regions out (WT, TC, ET). Sized for CPU training; see docs/mri.md for GPU settings.
+data:
+  image_size: 128
+  min_brain_fraction: 0.02
+  val_fraction: 0.1
+  test_fraction: 0.2
+  split_seed: 7
+model:
+  base_channels: 16
+  depth: 4
+  dropout: 0.1
+sampling:
+  slices_per_epoch: 4000
+  tumour_fraction: 0.6
+  augment: true
+train:
+  run_name: unet2d
+  seed: 42
+  epochs: 40
+  batch_size: 16
+  lr: 0.002
+  weight_decay: 0.0001
+  patience: 10
+  max_minutes: 210
+  threads: 2

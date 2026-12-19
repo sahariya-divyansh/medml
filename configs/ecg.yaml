@@ -1,0 +1,22 @@
+# PTB-XL superdiagnostic classification (5 labels), ResNet1d (Wang et al.) at 100 Hz.
+data:
+  sampling_rate: 100
+  task: superdiagnostic
+  min_likelihood: 0.0
+model:
+  arch: resnet1d_wang
+  width: 128
+  depth: 3
+  dropout: 0.2
+  window_seconds: 2.5
+  eval_stride_seconds: 1.25
+train:
+  run_name: resnet1d_wang
+  seed: 42
+  epochs: 30
+  batch_size: 128
+  lr: 0.003
+  weight_decay: 0.01
+  patience: 8
+  max_minutes: 150
+  threads: 1

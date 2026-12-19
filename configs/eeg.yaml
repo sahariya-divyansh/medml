@@ -1,0 +1,28 @@
+# Sleep-EDF-78 (all 78 Sleep Cassette subjects), single-channel Fpz-Cz EEG,
+# per-epoch CNN + bidirectional LSTM over 20-epoch (10 min) sequences.
+data:
+  subjects: null
+  channels: ["EEG Fpz-Cz"]
+  l_freq: 0.3
+  h_freq: 35.0
+  trim_wake_minutes: 30
+  val_fraction: 0.1
+  test_fraction: 0.2
+  split_seed: 7
+model:
+  kind: cnn_lstm
+  seq_len: 20
+  filters: 64
+  hidden: 128
+  bidirectional: true
+  dropout: 0.5
+train:
+  run_name: cnn_lstm
+  seed: 42
+  epochs: 20
+  batch_size: 32
+  lr: 0.001
+  weight_decay: 0.001
+  patience: 6
+  max_minutes: 150
+  threads: 1
