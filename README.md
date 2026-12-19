@@ -37,14 +37,21 @@ same split.
 |---|---|---|---|
 | Spectral features + gradient boosting (baseline) | 0.743 (0.716-0.769) | 0.661 (0.616-0.692) | 0.643 (0.603-0.680) |
 | Spectral features + gradient boosting, ±2 epochs of context | 0.792 (0.767-0.816) | 0.720 (0.679-0.749) | 0.711 (0.677-0.745) |
+| CNN, one epoch at a time (ablation) | 0.810 (0.785-0.832) | 0.747 (0.703-0.776) | 0.738 (0.699-0.768) |
 | **CNN + BiLSTM over 20 epochs (this repo)** | **0.842 (0.817-0.863)** | **0.788 (0.755-0.809)** | **0.782 (0.750-0.808)** |
 | *Published: SeqSleepNet (Phan et al. 2019), 10-fold CV* | *0.826* | *0.764* | *0.760* |
 | *Published: XSleepNet2 (Phan et al. 2021), 10-fold CV* | *0.840* | *0.779* | *0.778* |
 
-### MRI: brain tumour segmentation (MSD Task01 / BraTS)
+### MRI: brain tumour segmentation (test: 97 scans, scored at full 240×240×155 resolution)
 
-The U-Net is still training; its results will be added here when the run finishes.
-Data checks, EDA and the split are already in [reports/mri](reports/mri).
+| Model | Dice WT | Dice TC | Dice ET |
+|---|---|---|---|
+| FLAIR threshold + largest component (baseline) | 0.710 (0.664-0.752) | | |
+| **2D U-Net (this repo)** | **0.890 (0.876-0.903)** | **0.834 (0.806-0.860)** | **0.785 (0.747-0.816)** |
+| Resolution ceiling at 128 px (labels resized and back) | 0.970 | 0.962 | 0.925 |
+| *Published: cascaded 3D CNNs, BraTS 2017 test set (Wang et al. 2017)* | *0.874* | *0.775* | *0.783* |
+
+WT = whole tumour, TC = tumour core, ET = enhancing tumour. Median HD95: WT 3.7 mm, TC 3.6 mm, ET 2.2 mm.
 <!-- results:end -->
 
 What the results show:
@@ -54,9 +61,21 @@ What the results show:
   baseline by 0.044. It is less accurate for women than for men (0.918 vs 0.938, with
   non-overlapping intervals) and for patients over 75 (0.904). A gap like this needs
   explaining before any real-world use.
-- **EEG**: N1 is the hardest stage (F1 0.50; its errors go mostly to N2 and wake), as for
-  every published model. Context matters even for the classical baseline: adding the
-  features of two neighbouring epochs on each side lifts its macro-F1 from 0.661 to 0.720.
+- **EEG**: sequence context is what the LSTM buys. The same CNN classifying each 30 s epoch
+  alone reaches macro-F1 0.747; reading 20 epochs at a time lifts it to 0.788, with the
+  largest gains on REM (F1 0.738 to 0.817) and N1 (0.419 to 0.500). The ablation used its
+  whole 90-minute budget, but its learning rate had decayed to zero and its validation
+  macro-F1 stayed between 0.710 and 0.722 for its last nine epochs, so the gap is not down
+  to training time. N1 is still the hardest stage (its errors go mostly to N2 and wake), as for
+  every published model. Context helps the classical baseline too: adding the features of
+  two neighbouring epochs on each side lifts its macro-F1 from 0.661 to 0.720.
+- **MRI**: the 2D U-Net reaches whole-tumour Dice 0.890 against 0.710 for the tuned FLAIR
+  threshold, and predicted whole-tumour volumes track the expert ones closely (r = 0.980).
+  Enhancing tumour is hardest (0.785): the two test scans that score 0 have no enhancing
+  tumour in the expert label, and the model marks a fraction of a millilitre. Working at
+  128 px caps Dice at 0.970 / 0.962 / 0.925, well above what the model reaches, so most
+  of the remaining gap is the model's rather than the resolution's. 3D context and longer
+  training on a GPU are the obvious next steps.
 
 Published numbers come from other papers, with different splits, test sets and training
 budgets (often a GPU, ensembles or 3D models). They show where the field is, not a

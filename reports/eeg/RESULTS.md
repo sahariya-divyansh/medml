@@ -12,6 +12,7 @@ Confidence intervals resample **subjects**, not epochs.
 |---|---|---|---|---|
 | Spectral features + GBM | 0.743 (0.716-0.769) | 0.661 (0.616-0.692) | 0.643 (0.603-0.680) | 0.298 |
 | Spectral features + GBM, +/-2 epochs | 0.792 (0.767-0.816) | 0.720 (0.679-0.749) | 0.711 (0.677-0.745) | 0.409 |
+| CNN, single epoch | 0.810 (0.785-0.832) | 0.747 (0.703-0.776) | 0.738 (0.699-0.768) | 0.419 |
 | CNN + BiLSTM (20 epochs) | 0.842 (0.817-0.863) | 0.788 (0.755-0.809) | 0.782 (0.750-0.808) | 0.500 |
 
 ![per-class F1](figures/per_class_f1.png)
