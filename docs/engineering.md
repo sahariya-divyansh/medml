@@ -118,11 +118,14 @@ per-project docs.
 ## Quality gates
 
 - `ruff` for linting and formatting, `mypy --strict` on the package.
-- `pytest` on synthetic data only: no test downloads anything or needs a GPU, so the
-  suite of 65 tests runs in under a minute. Tests cover the parts where a silent bug would
-  change results: checksum and resume logic, label mapping, patient-level splitting,
+- `pytest` on synthetic data: no test downloads anything or needs a GPU, so the suite of
+  70 tests runs in under a minute. Tests cover the parts where a silent bug would change
+  results: checksum and resume logic, label mapping, patient-level splitting,
   normalisation, geometry round trips, metrics and their confidence intervals, and
   end-to-end inference for each project.
+- The README's results tables and figures are generated from the committed reports by
+  `medml readme`, and a test fails if the README and the reports disagree, so the results
+  tables are never typed by hand.
 - GitHub Actions runs lint, type checks and the tests on Python 3.12 and 3.13.
 - `pre-commit` runs ruff and mypy locally before each commit.
 

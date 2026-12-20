@@ -215,5 +215,21 @@ for _project in PROJECTS.values():
     _register(_project)
 
 
+@app.command("readme")
+def readme(
+    check: Annotated[
+        bool, typer.Option("--check", help="Exit with status 1 if README.md is out of date.")
+    ] = False,
+) -> None:
+    """Regenerate the README results section (tables and figures) from reports/."""
+    from medml.readme import update_readme
+
+    changed = update_readme(REPO_ROOT, write=not check)
+    if check and changed:
+        typer.secho("README.md results are out of date: run `medml readme`.", fg="red", err=True)
+        raise typer.Exit(1)
+    typer.echo("README.md updated." if changed else "README.md is up to date.")
+
+
 if __name__ == "__main__":
     app()

@@ -100,7 +100,8 @@ Figures in [`reports/ecg/figures`](../reports/ecg/figures):
   multi-label BCE, metrics are macro-averaged and decision thresholds are tuned per label.
 - `eda_label_cooccurrence.png`: why this is multi-label, not multi-class.
 - `eda_age_sex.png`: the age and sex distribution, which motivates the subgroup evaluation.
-- `eda_example_ecgs.png`: one decoded record per class, to check units and lead order.
+- `eda_example_ecgs.png`: a normal record and one with myocardial infarction, decoded,
+  to check units and lead order.
 
 Label prevalence is the same in train, validation and test to within 0.5 percentage
 points, so the official split is balanced.

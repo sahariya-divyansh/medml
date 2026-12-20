@@ -1,4 +1,8 @@
-"""Shared fixtures. Every test runs on small synthetic data: no downloads, no GPU."""
+"""Shared fixtures. Tests run on small synthetic data, with no downloads and no GPU.
+
+The one exception is ``test_readme.py``, which checks the README against the committed
+``reports/``.
+"""
 
 from __future__ import annotations
 

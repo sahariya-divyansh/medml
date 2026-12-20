@@ -1,4 +1,4 @@
-.PHONY: setup lint format typecheck test cov ecg eeg mri all report clean
+.PHONY: setup lint format typecheck test cov ecg eeg mri all report readme clean
 
 UV ?= uv
 # Extra arguments for medml, e.g. make ecg ARGS="--set train.epochs=5"
@@ -45,6 +45,11 @@ report:
 	$(UV) run medml ecg report
 	$(UV) run medml eeg report
 	$(UV) run medml mri report
+	$(UV) run medml readme
+
+# Rewrite the README results section (tables and figures) from reports/.
+readme:
+	$(UV) run medml readme
 
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache .coverage htmlcov coverage.xml
